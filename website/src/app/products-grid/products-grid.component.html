@@ -1,1 +1,25 @@
-<p>products-grid works!</p>
+<div class="storefront-container">
+  <header class="store-header">
+    <h1>Our Products</h1>
+  </header>
+
+  <div class="product-grid">
+    @for (product of products(); track product.id) {
+      <div class="product-card">
+        <div class="product-image-placeholder">
+           <span class="emoji">📦</span>
+        </div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="price">{{ product.price | currency:'BRL' }}</p>
+          <p class="stock">Available: {{ product.stock }}</p>
+          <button class="btn-add-cart">Add to Cart</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-products">
+        <p>No products available at the moment. Please check back later!</p>
+      </div>
+    }
+  </div>
+</div>
