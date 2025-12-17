@@ -17,7 +17,7 @@ export class ProductListComponent {
 
   deleteProduct(id: number) {
     if (confirm('Tem certeza que deseja excluir este produto?')) {
-      console.log('Deletando produto:', id);
+      this.productService.deleteProduct(id);
     }
   }
 }

@@ -1,1 +1,13 @@
-<p>admin works!</p>
+<div class="admin-layout">
+  <aside class="sidebar">
+    <nav>
+      <a routerLink="products" routerLinkActive="active-link">Gerenciar Produtos</a>
+      <a routerLink="products/new">Novo Produto</a>
+      <button (click)="logout()">Sair</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

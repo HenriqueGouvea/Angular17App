@@ -17,4 +17,16 @@ export class ProductService {
   addProduct(product: Product) {
     this.productsList.update(prev => [...prev, product]);
   }
+
+  updateProduct(updatedProduct: Product) {
+    this.productsList.update(products => 
+      products.map(p => p.id === updatedProduct.id ? updatedProduct : p)
+    );
+  }
+
+  deleteProduct(id: number) {
+    this.productsList.update(prevProducts => 
+      prevProducts.filter(product => product.id !== id)
+    );
+  }
 }

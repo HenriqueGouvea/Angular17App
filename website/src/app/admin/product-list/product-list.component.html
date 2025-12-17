@@ -22,7 +22,7 @@
           <td>{{ product.price | currency:'BRL' }}</td>
           <td>{{ product.stock }} un.</td>
           <td>
-            <button class="btn-edit">Editar</button>
+            <button class="btn-edit" [routerLink]="['/admin/products/edit', product.id]">Editar</button>
             <button class="btn-delete" (click)="deleteProduct(product.id)">Excluir</button>
           </td>
         </tr>

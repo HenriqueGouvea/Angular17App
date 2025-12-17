@@ -14,14 +14,23 @@ export const routes: Routes = [
         path: 'admin', 
         canActivate: [authGuard],
         children: [
-        { 
-            path: '', 
-            loadComponent: () => import('./admin/admin/admin.component').then(m => m.AdminComponent) 
-        },
-        { 
-            path: 'products', 
-            loadComponent: () => import('./admin/product-list/product-list.component').then(m => m.ProductListComponent) 
-        }
+            { 
+                path: '', 
+                pathMatch: 'full', 
+                redirectTo: 'products' 
+            },
+            { 
+                path: 'products', 
+                loadComponent: () => import('./admin/product-list/product-list.component').then(m => m.ProductListComponent) 
+            },
+            { 
+                path: 'products/new', 
+                loadComponent: () => import('./admin/product-form/product-form.component').then(m => m.ProductFormComponent) 
+            },
+            { 
+                path: 'products/edit/:id', 
+                loadComponent: () => import('./admin/product-form/product-form.component').then(m => m.ProductFormComponent)
+            },
         ]
     }
 ];
