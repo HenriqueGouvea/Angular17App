@@ -1,0 +1,12 @@
+.admin-container { padding: 1rem; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+
+.product-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.product-table th { background: #f4f4f4; padding: 1rem; text-align: left; color: #555; }
+.product-table td { padding: 1rem; border-bottom: 1px solid #eee; }
+
+.btn-add { background: #00bcd4; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; }
+.btn-edit { background: #ffc107; color: #333; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; margin-right: 0.5rem; cursor: pointer; }
+.btn-delete { background: #ff5252; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }
+
+.empty-msg { text-align: center; padding: 2rem; color: #888; }

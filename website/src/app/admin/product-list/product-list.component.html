@@ -1,1 +1,36 @@
-<p>product-list works!</p>
+<div class="admin-container">
+  <div class="header">
+    <h2>Gerenciamento de Produtos</h2>
+    <button class="btn-add" routerLink="/admin/products/new">Novo Produto</button>
+  </div>
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Estoque</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products(); track product.id) {
+        <tr>
+          <td>#{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.price | currency:'BRL' }}</td>
+          <td>{{ product.stock }} un.</td>
+          <td>
+            <button class="btn-edit">Editar</button>
+            <button class="btn-delete" (click)="deleteProduct(product.id)">Excluir</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty-msg">Nenhum produto cadastrado.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

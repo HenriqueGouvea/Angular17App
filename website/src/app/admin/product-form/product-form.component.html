@@ -1,1 +1,31 @@
-<p>product-form works!</p>
+<div class="form-container">
+  <h2>Novo Produto</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label>Nome do Produto</label>
+      <input type="text" formControlName="name" placeholder="Ex: Teclado Mecânico">
+      @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+        <span class="error">Nome deve ter pelo menos 3 caracteres.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>Preço</label>
+      <input type="number" formControlName="price">
+      @if (productForm.get('price')?.invalid && productForm.get('price')?.touched) {
+        <span class="error">O preço deve ser maior que zero.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>Estoque Inicial</label>
+      <input type="number" formControlName="stock">
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-cancel" routerLink="/admin/products">Cancelar</button>
+      <button type="submit" class="btn-save" [disabled]="productForm.invalid">Salvar Produto</button>
+    </div>
+  </form>
+</div>
